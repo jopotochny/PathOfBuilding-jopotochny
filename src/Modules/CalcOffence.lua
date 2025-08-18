@@ -3232,6 +3232,8 @@ function calcs.offence(env, actor, activeSkill)
 					local manaLeech = 0
 					if skillFlags.mine or skillFlags.trap or skillFlags.totem then
 						lifeLeech = skillModList:Sum("BASE", cfg, "DamageLifeLeechToPlayer")
+					elseif skillFlags.minion then
+						lifeLeech = env.player.modDB:Sum("BASE", cfg, "DamageLifeLeechToPlayer")
 					else
 						if skillModList:Flag(nil, "LifeLeechBasedOnChaosDamage") then
 								if damageType == "Chaos" then
